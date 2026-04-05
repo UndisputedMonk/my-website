@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raj Rathod — Mechanical Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --steel: #1e3a5f;
+    --teal: #2a7f8f;
+    --accent: #e8a838;
+    --light: #f0ece4;
+    --white: #ffffff;
+    --muted: #8a9ab0;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--navy); color: var(--light); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 4rem; background: rgba(13,27,42,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(42,127,143,0.15); }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.1em; color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.25s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 8rem 4rem 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 80% 50%, rgba(42,127,143,0.18) 0%, transparent 65%), radial-gradient(ellipse at 20% 80%, rgba(30,58,95,0.5) 0%, transparent 60%); }
+  .hero-grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(42,127,143,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(42,127,143,0.05) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; }
+  .hero-text { position: relative; z-index: 2; }
+  .hero-eyebrow { font-size: 0.78rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--teal); margin-bottom: 1.2rem; }
+  .hero-name { font-family: 'Bebas Neue', sans-serif; font-size: clamp(5rem, 9vw, 9rem); line-height: 0.9; color: var(--white); letter-spacing: 0.03em; }
+  .hero-name span { color: var(--accent); }
+  .hero-title { font-family: 'DM Serif Display', serif; font-style: italic; font-size: 1.4rem; color: var(--muted); margin: 1.4rem 0 2rem; }
+  .hero-desc { font-size: 0.95rem; line-height: 1.8; color: var(--muted); max-width: 440px; margin-bottom: 2.5rem; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 0.7rem; background: var(--accent); color: var(--navy); padding: 0.85rem 2rem; font-weight: 500; font-size: 0.88rem; text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: transform 0.2s, box-shadow 0.2s; }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,168,56,0.3); }
+  .hero-right { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 1rem; align-items: flex-end; }
+  .stat-card { background: rgba(30,58,95,0.4); border: 1px solid rgba(42,127,143,0.2); backdrop-filter: blur(8px); padding: 1.4rem 2rem; width: 270px; transition: transform 0.3s, border-color 0.3s; animation: slideIn 0.8s ease both; }
+  .stat-card:nth-child(2) { animation-delay: 0.15s; }
+  .stat-card:nth-child(3) { animation-delay: 0.3s; }
+  .stat-card:nth-child(4) { animation-delay: 0.45s; }
+  .stat-card:hover { transform: translateX(-6px); border-color: var(--teal); }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--accent); line-height: 1; }
+  .stat-label { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-label { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.6rem; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.8rem, 5vw, 4.5rem); line-height: 1; color: var(--white); margin-bottom: 3rem; }
+  .divider { width: 60px; height: 3px; background: linear-gradient(90deg, var(--accent), var(--teal)); margin-bottom: 3rem; }
+
+  /* EXPERIENCE */
+  .experience-section { background: rgba(30,58,95,0.12); border-top: 1px solid rgba(42,127,143,0.12); }
+  .exp-timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+  .exp-timeline::before { content: ''; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(to bottom, var(--accent), var(--teal), transparent); }
+  .exp-card { display: grid; grid-template-columns: 24px 1fr; gap: 0 2rem; padding-bottom: 2.5rem; position: relative; }
+  .exp-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--accent); background: var(--navy); flex-shrink: 0; margin-top: 3px; position: relative; z-index: 1; transition: background 0.3s; }
+  .exp-card:hover .exp-dot { background: var(--accent); }
+  .exp-body { background: rgba(30,58,95,0.25); border: 1px solid rgba(42,127,143,0.15); padding: 1.8rem 2rem; transition: border-color 0.3s; }
+  .exp-card:hover .exp-body { border-color: rgba(42,127,143,0.4); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
+  .exp-role { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--white); }
+  .exp-date { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); white-space: nowrap; }
+  .exp-company { font-size: 0.85rem; color: var(--accent); margin-bottom: 1rem; font-weight: 500; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .exp-bullets li { font-size: 0.88rem; line-height: 1.7; color: var(--muted); padding-left: 1rem; position: relative; }
+  .exp-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--teal); }
+
+  /* SKILLS */
+  .skills-section { background: rgba(30,58,95,0.2); border-top: 1px solid rgba(42,127,143,0.12); border-bottom: 1px solid rgba(42,127,143,0.12); }
+  .skills-categories { display: flex; flex-direction: column; gap: 2.5rem; }
+  .skill-category-title { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.8rem; }
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .skill-pill { border: 1px solid rgba(42,127,143,0.3); padding: 0.6rem 1rem; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--light); transition: background 0.25s, border-color 0.25s; cursor: default; }
+  .skill-pill:hover { background: rgba(42,127,143,0.15); border-color: var(--teal); color: var(--white); }
+  .skill-pill.cert { border-color: rgba(232,168,56,0.4); color: var(--accent); }
+  .skill-pill.cert:hover { background: rgba(232,168,56,0.1); border-color: var(--accent); }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 1.5px; background: rgba(42,127,143,0.1); border: 1px solid rgba(42,127,143,0.1); }
+  .project-card { background: var(--navy); padding: 2.8rem; position: relative; overflow: hidden; transition: background 0.3s; cursor: default; }
+  .project-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--teal)); transition: width 0.4s ease; }
+  .project-card:hover { background: rgba(30,58,95,0.5); }
+  .project-card:hover::after { width: 100%; }
+  .project-number { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: rgba(42,127,143,0.12); position: absolute; top: 1.5rem; right: 2rem; line-height: 1; pointer-events: none; }
+  .project-tag { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.8rem; display: inline-block; }
+  .project-title { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--white); margin-bottom: 1rem; line-height: 1.3; }
+  .project-desc { font-size: 0.88rem; line-height: 1.8; color: var(--muted); margin-bottom: 1.5rem; }
+  .project-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tool-tag { font-size: 0.7rem; padding: 0.3rem 0.7rem; border: 1px solid rgba(232,168,56,0.3); color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* CONTACT */
+  .contact-section { background: linear-gradient(135deg, rgba(30,58,95,0.4) 0%, rgba(13,27,42,0.8) 100%); border-top: 1px solid rgba(42,127,143,0.15); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .contact-info p { font-size: 1.05rem; line-height: 1.9; color: var(--muted); margin-bottom: 2.5rem; }
+  .contact-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .contact-icon { width: 40px; height: 40px; border: 1px solid rgba(42,127,143,0.3); display: flex; align-items: center; justify-content: center; color: var(--teal); font-size: 0.85rem; font-weight: 500; flex-shrink: 0; }
+  .contact-detail { font-size: 0.9rem; color: var(--light); }
+  .contact-detail a { color: var(--accent); text-decoration: none; }
+  .contact-visual { position: relative; display: flex; align-items: center; justify-content: center; }
+  .contact-box { width: 280px; height: 280px; border: 1px solid rgba(42,127,143,0.3); display: flex; align-items: center; justify-content: center; position: relative; background: rgba(30,58,95,0.2); }
+  .contact-box::before, .contact-box::after { content: ''; position: absolute; border: 1px solid rgba(232,168,56,0.2); animation: pulse 3s ease-in-out infinite; }
+  .contact-box::before { inset: -15px; animation-delay: 0s; }
+  .contact-box::after  { inset: -30px; animation-delay: 1.5s; }
+  @keyframes pulse { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.6; } }
+  .contact-box-inner { text-align: center; }
+  .contact-box-inner .big { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.18em; color: var(--accent); display: block; margin-bottom: 0.5rem; }
+  .contact-box-inner .sub { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 0.3rem; }
+
+  /* FOOTER */
+  footer { padding: 2rem 4rem; border-top: 1px solid rgba(42,127,143,0.1); display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.06em; }
+
+  /* ANIMS */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .hero-text > * { opacity: 0; transform: translateY(20px); animation: heroIn 0.7s ease forwards; }
+  .hero-text .hero-eyebrow { animation-delay: 0.1s; }
+  .hero-text .hero-name    { animation-delay: 0.25s; }
+  .hero-text .hero-title   { animation-delay: 0.4s; }
+  .hero-text .hero-desc    { animation-delay: 0.55s; }
+  .hero-text .hero-cta     { animation-delay: 0.7s; }
+  @keyframes heroIn { to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    .hero-right { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+    .stat-card { width: auto; flex: 1; min-width: 140px; }
+    section { padding: 4rem 1.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-visual { display: none; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .exp-timeline::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">RR</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-text">
+    <p class="hero-eyebrow">Mechanical Applications Engineer</p>
+    <h1 class="hero-name">RAJ<br><span>RATHOD</span></h1>
+    <p class="hero-title">M.S. Mechanical Engineering — CSULB '24</p>
+    <p class="hero-desc">Mechanical Engineer with 3+ years of experience. Contributed to the successful delivery of 30+ projects valued at $35M by coordinating cross-functional teams, managing priorities, and ensuring on-time execution. Proven expertise in GD&T-based design, FEA-driven optimization, and additive manufacturing.</p>
+    <a href="#experience" class="hero-cta">View Experience ↓</a>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Years of Experience</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">30+</div>
+      <div class="stat-label">Projects Delivered ($35M)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">20%</div>
+      <div class="stat-label">Downtime Reduction Achieved</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">70%</div>
+      <div class="stat-label">Mass Reduction via Topology Opt.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience-section" id="experience">
+  <div class="section-label">Career</div>
+  <div class="section-title">PROFESSIONAL<br>EXPERIENCE</div>
+  <div class="divider"></div>
+  <div class="exp-timeline">
+
+    <div class="exp-card fade-up">
+      <div class="exp-dot"></div>
+      <div class="exp-body">
+        <div class="exp-header">
+          <div class="exp-role">Mechanical Applications Engineer</div>
+          <div class="exp-date">Aug 2024 – Present</div>
+        </div>
+        <div class="exp-company">Nikkiso Cryo. Inc. · Las Vegas, USA</div>
+        <ul class="exp-bullets">
+          <li>Partnered with Sales and Product teams during early customer engagement to assess needs, identify opportunities, and evaluate technical feasibility of cryogenic pump solutions.</li>
+          <li>Led configuration, testing, and validation of cryogenic pumps; drove inter-company Design Layout and Review sessions.</li>
+          <li>Led cross-functional cost optimization using Root Cause Analysis and supplier requalification, driving a projected 10% overall savings.</li>
+          <li>Collaborated with design engineers, procurement, and sub-vendors to streamline material movement and develop FAT/SAT procedures.</li>
+          <li>Supporting development of an internal AI-enabled tool by defining user workflows, use cases, and epic stories for model training.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-card fade-up">
+      <div class="exp-dot"></div>
+      <div class="exp-body">
+        <div class="exp-header">
+          <div class="exp-role">Manufacturing Research Engineer</div>
+          <div class="exp-date">Nov 2022 – May 2024</div>
+        </div>
+        <div class="exp-company">California State University Long Beach · CA, USA</div>
+        <ul class="exp-bullets">
+          <li>Operated and maintained CNC machines, metal 3D printers, and composite lay-up operations.</li>
+          <li>Designed and manufactured a combustion chamber for a heat sink rocket engine compliant with ASME Y14.5 GD&T standards.</li>
+          <li>Improved fabrication and assembly efficiency of a Static Fire Test Stand using DFM and DFA techniques.</li>
+          <li>Mentored senior design teams across multiple projects using Ansys, Altair Inspire, and SolidWorks.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-card fade-up">
+      <div class="exp-dot"></div>
+      <div class="exp-body">
+        <div class="exp-header">
+          <div class="exp-role">Mechanical Plant Engineer</div>
+          <div class="exp-date">Jan 2022 – Jun 2022</div>
+        </div>
+        <div class="exp-company">Mech-Tech Engineering · Gujarat, India &nbsp;(ArcelorMittal Nippon Steel site)</div>
+        <ul class="exp-bullets">
+          <li>Supervised piping system maintenance at the AMNS Cold Direct Reduced Iron Plant, developing work instructions for teams of 12 technicians.</li>
+          <li>Reduced downtime by 20% during a Capital plant shutdown by implementing 5S and overseeing replacement of heavy equipment, headers, and piping.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-card fade-up">
+      <div class="exp-dot"></div>
+      <div class="exp-body">
+        <div class="exp-header">
+          <div class="exp-role">Industrial Trainee</div>
+          <div class="exp-date">Feb 2021 – Apr 2021</div>
+        </div>
+        <div class="exp-company">Saathway LLC. · Gujarat, India</div>
+        <ul class="exp-bullets">
+          <li>Increased production efficiency by 20% by leading a manufacturing process improvement initiative and enhancing machining accuracy using CNC and VMC machines.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-label">Toolkit</div>
+  <div class="section-title">SKILLS &amp;<br>SOFTWARE</div>
+  <div class="divider"></div>
+  <div class="skills-categories fade-up">
+    <div>
+      <div class="skill-category-title">Design &amp; Analysis</div>
+      <div class="skills-grid">
+        <div class="skill-pill">SolidWorks</div>
+        <div class="skill-pill">Ansys</div>
+        <div class="skill-pill">Altair Inspire</div>
+        <div class="skill-pill">GD&T (ASME Y14.5)</div>
+        <div class="skill-pill">FEA</div>
+        <div class="skill-pill">Topology Optimization</div>
+        <div class="skill-pill">Risk Assessment</div>
+        <div class="skill-pill">Fusion 360 CAM</div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-category-title">Manufacturing</div>
+      <div class="skills-grid">
+        <div class="skill-pill">CNC Machining</div>
+        <div class="skill-pill">Additive Mfg.</div>
+        <div class="skill-pill">DFM / DFA</div>
+        <div class="skill-pill">Design of Experiments</div>
+        <div class="skill-pill">Rapid Prototyping</div>
+        <div class="skill-pill">Composite Lay-ups</div>
+        <div class="skill-pill">Laser Cutting</div>
+        <div class="skill-pill">Waterjet Cutting</div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-category-title">Programming &amp; Automation</div>
+      <div class="skills-grid">
+        <div class="skill-pill">Python</div>
+        <div class="skill-pill">MATLAB</div>
+        <div class="skill-pill">C++</div>
+        <div class="skill-pill">G-code</div>
+        <div class="skill-pill">SAP ERP</div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-category-title">Certifications</div>
+      <div class="skills-grid">
+        <div class="skill-pill cert">SolidWorks Professional (CSWP)</div>
+        <div class="skill-pill cert">Project Management</div>
+        <div class="skill-pill cert">SAP ERP Essentials</div>
+        <div class="skill-pill cert">Lean Six-Sigma</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Portfolio</div>
+  <div class="section-title">SELECTED<br>PROJECTS</div>
+  <div class="divider"></div>
+  <div class="projects-grid">
+
+    <div class="project-card fade-up">
+      <div class="project-number">01</div>
+      <span class="project-tag">Propulsion · Manufacturing</span>
+      <h3 class="project-title">Liquid Rocket Static Fire Stand</h3>
+      <p class="project-desc">Designed and built a liquid rocket engine and modular static fire platform. Oversaw combustion chamber fabrication on a HAAS CNC milling machine to ASME Y14.5 GD&T standards — nozzle and chamber machined from high-carbon steel and welded together. Conducted a live hot-fire test and performed root-cause analysis on fuel/oxidizer ratio deviation.</p>
+      <div class="project-tools">
+        <span class="tool-tag">SolidWorks</span><span class="tool-tag">Ansys</span><span class="tool-tag">Fusion 360</span><span class="tool-tag">RPA</span><span class="tool-tag">HAAS CNC</span><span class="tool-tag">GD&T</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-number">02</div>
+      <span class="project-tag">Aerodynamics · Structural Analysis</span>
+      <h3 class="project-title">Design &amp; Analysis of Morphing Aerofoil</h3>
+      <p class="project-desc">Designed and structurally analysed a morphing NACA 63212 aerofoil using SolidWorks. Conducted FEA and linear dynamic simulations to evaluate performance and manufacturability. Verified that von-Mises stresses remained below the yield strength of 6061 aluminum alloy under high-load conditions.</p>
+      <div class="project-tools">
+        <span class="tool-tag">SolidWorks FEA</span><span class="tool-tag">Altair Inspire</span><span class="tool-tag">3D Printing</span><span class="tool-tag">NACA Airfoil</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-number">03</div>
+      <span class="project-tag">Materials Science · DOE</span>
+      <h3 class="project-title">Graphene Dispersion in 316L Steel Powder</h3>
+      <p class="project-desc">Investigated the effect of process parameters on graphene dispersion in 316L stainless steel powder for metal 3D printing applications. Used a Design of Experiments (DOE) approach with ball mill mixing — discovering a 25% increase in dispersion with longer milling times.</p>
+      <div class="project-tools">
+        <span class="tool-tag">DOE</span><span class="tool-tag">Metal 3D Printing</span><span class="tool-tag">Ball Mill Mixing</span><span class="tool-tag">316L Steel</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-number">04</div>
+      <span class="project-tag">Robotics · Additive Manufacturing</span>
+      <h3 class="project-title">Topology Optimization of Robotic Arm</h3>
+      <p class="project-desc">Led end-effector optimization for a multi-DOF robotic arm targeting additive manufacturing compatibility. Applied 20 N loads across multiple orientations and ran topology optimization in Altair Inspire — achieving ~70% mass reduction while maintaining the required strength-to-weight ratio.</p>
+      <div class="project-tools">
+        <span class="tool-tag">Altair Inspire</span><span class="tool-tag">SolidWorks</span><span class="tool-tag">Topology Opt.</span><span class="tool-tag">3D Printing</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-number">05</div>
+      <span class="project-tag">Thermal Engineering · CFD</span>
+      <h3 class="project-title">Pipe-in-Pipe Heat Exchanger Analysis</h3>
+      <p class="project-desc">Proposed a finned concentric pipe heat exchanger to boost thermal performance. Used Ansys Fluent to simulate fluid flow and heat transfer properties, resulting in a 20% increase in total efficiency. Designed the module as a fabricable test rig for experimental validation.</p>
+      <div class="project-tools">
+        <span class="tool-tag">Ansys Fluent</span><span class="tool-tag">SolidWorks</span><span class="tool-tag">CFD</span><span class="tool-tag">Thermal Analysis</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-number">06</div>
+      <span class="project-tag">Structural Design · DFM</span>
+      <h3 class="project-title">Design &amp; Analysis of Antenna Bracket</h3>
+      <p class="project-desc">Designed an antenna bracket to sustain 20 kN loads in either direction, iterating through topology optimization in SolidWorks to reduce mass while preserving structural integrity. Engineered the final design for production in just two CNC setups — a strong demonstration of DFM principles.</p>
+      <div class="project-tools">
+        <span class="tool-tag">SolidWorks</span><span class="tool-tag">Topology Opt.</span><span class="tool-tag">CNC Milling</span><span class="tool-tag">DFM</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-label">Get In Touch</div>
+  <div class="section-title">LET'S<br>CONNECT</div>
+  <div class="divider"></div>
+  <div class="contact-grid">
+    <div class="contact-info fade-up">
+      <p>Currently working as a Mechanical Applications Engineer at Nikkiso Cryo. Inc. in Las Vegas. Open to exciting engineering challenges in design, manufacturing, and product development.</p>
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div class="contact-detail"><a href="mailto:raj07rathod@outlook.com">raj07rathod@outlook.com</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">☏</div>
+        <div class="contact-detail">+1 (657) 767-4653</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">in</div>
+        <div class="contact-detail"><a href="https://linkedin.com/in/raj-rathod" target="_blank">LinkedIn — Raj Rathod</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">◎</div>
+        <div class="contact-detail">Las Vegas, Nevada, USA</div>
+      </div>
+    </div>
+    <div class="contact-visual">
+      <div class="contact-box">
+        <div class="contact-box-inner">
+          <span class="big">CSWP CERTIFIED</span>
+          <span class="sub">M.S. Mech. Eng. · CSULB 2024</span>
+          <span class="sub">B.E. Mech. Eng. · GTU 2021</span>
+          <span class="sub" style="margin-top:0.6rem; color: var(--accent);">Lean Six-Sigma</span>
+          <span class="sub" style="color: var(--accent);">Project Management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Raj Rathod — Mechanical Engineer</p>
+  <p>raj07rathod@outlook.com · +1 (657) 767-4653</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
